@@ -1,0 +1,23 @@
+# Core Framework & APIs
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.9.0
+requests>=2.31.0
+httpx>=0.27.0
+python-dotenv>=1.0.0
+cryptography>=42.0.0
+
+# AI & LLM Core
+google-genai>=0.1.1
+
+# Enterprise Cockpit Dashboard
+streamlit>=1.38.0
+pandas>=2.2.0
+pillow>=10.0.0
+streamlit-aggrid>=1.0.5
+reportlab>=4.2.0
+rich>=13.8.0
+
+# Testing & Quality Assurance
+pytest>=8.0.0
+anyio>=4.4.0
