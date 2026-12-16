@@ -1,0 +1,52 @@
+# Environment files
+.env
+.env.local
+*.env
+**/.env
+**/.env*
+enviromental_and_initial_setup/
+
+# Python
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+.venv
+virtualenv
+
+# Logs and databases
+*.log
+*.sqlite3
+audit_ledger.db
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
