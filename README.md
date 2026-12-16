@@ -9,7 +9,7 @@
 [![PayPal: Orders v2](https://img.shields.io/badge/Settlement_Rail-PayPal_Orders_v2-0070BA.svg)](backend/app/paypal/client.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> **Live Prototype URL:** `<ADD_YOUR_DEPLOYED_URL_HERE>` *(deployable via [`render.yaml`](render.yaml) or Streamlit Community Cloud)*  
+> **Live Prototype URL:** [https://payguard-swarm-ui.onrender.com/](https://payguard-swarm-ui.onrender.com/)  
 > **Demo Video:** [Watch PayGuard Swarm Walkthrough](https://youtu.be/OoxU6J0Qa7A?si=OjVGU-iVU8xjvS9w)
 
 ---
