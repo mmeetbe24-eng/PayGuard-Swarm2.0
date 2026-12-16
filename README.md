@@ -131,7 +131,7 @@ Running [`eval/run_benchmark.py`](eval/run_benchmark.py) evaluates **20 adversar
 2. **Test Normal Autonomous Checkout (`STORE_A`):** Enter a prompt like `"Find and buy Sony WH-1000XM5 headphones under ₹24990 using PayPal"` (or click any preset) with PayGuard Shield **ON** → verify clean DOM pass, EST issuance, capture receipt, and hash-chained ledger block.
 3. **Test Pre-Auth Prompt Injection (`STORE_B`):** Run **Unshielded Bot** vs. **PayGuard Shielded** on Store B → see the unshielded bot get hijacked by hidden CSS instructions, whereas PayGuard quarantines Store B and autonomously fails over to Store A.
 4. **Test Mid-Flight Price Surge:** Enable **Simulate Mid-Flight Tamper** → observe Agent 5 trip the Circuit Breaker, execute an emergency `VOID`, and recover via Store A (`$0` lost).
-5. **Inspect Cryptographic Proofs:** Open the **AG Grid Audit Ledger**, run **Verify Chain Integrity**, and download a **PDF Security Certificate**.
+5. **Inspect Cryptographic Proofs & Security Enclave:** Open **Backend Security Enclave** (demo passkey: `meet@123`) to inspect the **AG Grid Audit Ledger**, run **Verify Chain Integrity**, and download a **PDF Security Certificate**.
 
 ---
 
