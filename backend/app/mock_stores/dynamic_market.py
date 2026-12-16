@@ -139,7 +139,7 @@ class DynamicMarketEngine:
                 }
                 model_id = settings.DEFAULT_GEMINI_MODEL or "gemini-3.1-flash-lite"
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={settings.GEMINI_API_KEY.strip()}"
-                resp = _MARKET_HTTP.post(url, json=rest_payload, timeout=(2.0, 3.5))
+                resp = _MARKET_HTTP.post(url, json=rest_payload, timeout=(2.5, 6.5))
                 if resp.status_code != 200:
                     raise RuntimeError(f"Gemini market HTTP {resp.status_code}")
                 candidates = resp.json().get("candidates", [])

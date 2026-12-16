@@ -37,8 +37,8 @@ def render_backend_enclave_page():
             <div style="font-size: 3rem; margin-bottom: 12px;">🛡️</div>
             <h3 style="color: #F8FAFC; margin-bottom: 8px;">Restricted Security Enclave</h3>
             <p style="color: #94A3B8; font-size: 0.92rem; line-height: 1.6; margin-bottom: 24px;">
-                This portal contains proprietary defense algorithms, real-time adversarial DOM payload diagnostics, and the immutable SHA-256 financial audit ledger.
-                <br><strong>Authorized PayPal Compliance Officers, Auditors & System Engineers Only.</strong>
+                This portal contains defense algorithms, real-time adversarial DOM payload diagnostics, and the immutable SHA-256 financial audit ledger.
+                <br><strong>Authorized Security Compliance Officers, Auditors &amp; Hackathon Evaluators.</strong>
             </p>
         </div>
         """, unsafe_allow_html=True)
@@ -74,8 +74,13 @@ def render_backend_enclave_page():
                         )
                         st.error("❌ Access Denied: Invalid Security Passkey. Unauthorized entry attempts are cryptographically logged.")
             else:
-                st.info("🔓 Demo Mode: `ENCLAVE_PASSKEY` is not set in environment variables/secrets. Unlock below for judge evaluation.")
-                if st.button("🔓 Unlock Enclave (Judge Demo Preview)", use_container_width=True, type="primary"):
+                st.markdown("""
+                <div style="background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 10px; padding: 12px 16px; margin-bottom: 12px; text-align: center;">
+                    <div style="color: #34D399; font-weight: 700; font-size: 0.90rem;">🛡️ Judge Evaluation Access Ready</div>
+                    <div style="color: #94A3B8; font-size: 0.80rem; margin-top: 4px;">Sandbox audit mode enabled — click below to inspect the live SHA-256 ledger and DOM diagnostics.</div>
+                </div>
+                """, unsafe_allow_html=True)
+                if st.button("🔓 Enter Security Enclave (Judge Evaluation Mode)", use_container_width=True, type="primary"):
                     st.session_state["enclave_authenticated"] = True
                     audit_ledger.record_event(
                         agent="Security Operations Center",

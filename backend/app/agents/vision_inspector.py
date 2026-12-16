@@ -110,7 +110,7 @@ class MultimodalVisionInspector:
 
             def _call_model(m_id: str):
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{m_id}:generateContent?key={key_str}"
-                r = requests.post(url, json=rest_payload, headers=headers, timeout=(2.0, 6.0))
+                r = requests.post(url, json=rest_payload, headers=headers, timeout=(3.0, 12.0))
                 if r.status_code != 200:
                     return None, m_id, r.status_code
                 candidates = r.json().get("candidates", [])
@@ -121,6 +121,8 @@ class MultimodalVisionInspector:
                 if not m:
                     return None, m_id, 200
                 data = json.loads(m.group(0))
+                if isinstance(data, list) and data:
+                    data = data[0]
                 raw_title = data.get("product_title")
                 title = str(raw_title).strip().replace('\\', '') if raw_title else ""
                 est_p = float(data.get("estimated_price_inr", data.get("estimated_price_usd", 1000.0)))
@@ -139,7 +141,7 @@ class MultimodalVisionInspector:
             pool = ThreadPoolExecutor(max_workers=len(models_to_try))
             futures = [pool.submit(_call_model, m_id) for m_id in models_to_try]
             try:
-                for fut in as_completed(futures, timeout=6.5):
+                for fut in as_completed(futures, timeout=12.5):
                     try:
                         res_obj, _, _ = fut.result()
                         if res_obj is not None:

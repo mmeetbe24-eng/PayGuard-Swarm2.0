@@ -692,17 +692,17 @@ def classify_visual_product(img_bytes: bytes, filename: str = "", active_budget:
     elif img_bytes[:3] == b'GIF':
         mime_type = "image/gif"
 
-    # Pre-compress image to compact 256px JPEG for rapid network upload
+    # Pre-compress image to compact 224px JPEG for rapid network upload
     opt_bytes = img_bytes
     opt_mime = mime_type
     try:
         from PIL import Image
         import io
         pil_img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
-        if max(pil_img.size) > 256:
-            pil_img.thumbnail((256, 256), Image.Resampling.LANCZOS)
+        if max(pil_img.size) > 224:
+            pil_img.thumbnail((224, 224), Image.Resampling.LANCZOS)
         t_buf = io.BytesIO()
-        pil_img.save(t_buf, format="JPEG", quality=70, optimize=True)
+        pil_img.save(t_buf, format="JPEG", quality=68, optimize=True)
         opt_bytes = t_buf.getvalue()
         opt_mime = "image/jpeg"
     except Exception:
@@ -783,7 +783,7 @@ def classify_visual_product(img_bytes: bytes, filename: str = "", active_budget:
 
     def _call_vision_model(key_str: str, model_id: str):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={key_str}"
-        resp = requests.post(url, json=rest_payload, headers=headers, timeout=(2.0, 6.0))
+        resp = requests.post(url, json=rest_payload, headers=headers, timeout=(3.0, 12.0))
         if resp.status_code != 200:
             return None, model_id, resp.status_code, f"HTTP {resp.status_code}: {resp.text[:140]}"
         candidates = resp.json().get("candidates", [])
@@ -797,6 +797,8 @@ def classify_visual_product(img_bytes: bytes, filename: str = "", active_budget:
         if not m:
             return None, model_id, 200, ""
         d = json.loads(m.group(0))
+        if isinstance(d, list) and d:
+            d = d[0]
         raw_title = d.get("product_title")
         title = str(raw_title).strip().replace('\\', '') if raw_title else ""
         b = float(d.get("suggested_budget_inr", 1000.0))
@@ -805,14 +807,14 @@ def classify_visual_product(img_bytes: bytes, filename: str = "", active_budget:
             return (title, max(10.0, b), cat, "gemini"), model_id, 200, ""
         return None, model_id, 200, ""
 
-    # 2. Fast parallel race across top 2 Flash-Lite models (hard-capped <= 6.5s)
+    # 2. Fast parallel race across top 2 Flash-Lite models (returns immediately on first winner; 12.5s safety cap for cloud)
     for api_key in deduped_keys:
         key_str = str(api_key).strip()
         auth_failed = False
         pool = ThreadPoolExecutor(max_workers=len(rest_models))
         futures = [pool.submit(_call_vision_model, key_str, m_id) for m_id in rest_models]
         try:
-            for fut in as_completed(futures, timeout=6.5):
+            for fut in as_completed(futures, timeout=12.5):
                 try:
                     res_tuple, win_model, status_code, err_msg = fut.result()
                     if res_tuple is not None:
